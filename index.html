@@ -14,7 +14,7 @@
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--body)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--body);overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -37,7 +37,7 @@ h3{font-size:1.15rem;font-weight:700}
 .sec-title{display:flex;align-items:center;gap:1rem;margin:3rem 0 1.25rem}
 .sec-title::after{content:"";flex:1;border-top:1px dashed var(--line)}
 
-/* Image spots. To use one: replace the div with <img src="data:..." alt="..."> */
+/* Image spots */
 .img{position:relative;display:grid;place-items:center;text-align:center;padding:1rem;color:var(--muted);font-size:.85rem;
   background:var(--surface) repeating-linear-gradient(45deg,transparent 0 10px,color-mix(in srgb,var(--line) 25%,transparent) 10px 11px);border:1px solid var(--line)}
 img.fill,.img img{width:100%;height:100%;object-fit:cover;display:block}
@@ -45,20 +45,15 @@ img.fill,.img img{width:100%;height:100%;object-fit:cover;display:block}
 .corners::before{top:-.5rem;left:-.5rem;border-right:0;border-bottom:0}
 .corners::after{bottom:-.5rem;right:-.5rem;border-left:0;border-top:0}
 
-/* Banner. To use a photo, replace the .banner-art div with <img class="banner-img" src="..." alt=""> */
+/* Banner (full width) */
 .banner{position:relative;width:100vw;margin:-2.5rem 0 3.5rem calc(50% - 50vw);min-height:clamp(22rem,52vw,33rem);display:flex;align-items:flex-end;
   padding:clamp(1.5rem,4vw,3rem) max(1.25rem,calc(50vw - 34rem + 1.25rem));color:#fff;overflow:hidden;border:0;
   background:linear-gradient(135deg,#0f2f57,#1a5fb4 60%,#3b8de0)}
-  body{overflow-x:hidden}
-  background:linear-gradient(135deg,#1c3550,#2f5d8a 65%,#3f7fb5)}
 .banner::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(10,20,32,.78),rgba(10,20,32,.1) 70%)}
 .banner-art,.banner-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.banner-art{background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px}
-.banner-art svg{position:absolute;right:-3rem;top:-2rem;height:130%;width:auto;fill:none;stroke:#fff;opacity:.2}
 .banner-text{position:relative;z-index:2;max-width:42rem}
 .banner h1{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
 .banner p{margin:.75rem 0 0;font-size:clamp(1rem,2.4vw,1.2rem);line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.4)}
-.banner small{position:absolute;z-index:2;top:.8rem;right:1rem;font-size:.75rem;opacity:.7}
 
 /* Home */
 .hero{display:grid;grid-template-columns:1.5fr 1fr;gap:2.5rem;align-items:start;padding:1.5rem;margin:-1.5rem;
@@ -81,15 +76,9 @@ img.fill,.img img{width:100%;height:100%;object-fit:cover;display:block}
 .pdf-pages{max-width:52rem}
 .pdf-pages canvas{display:block;width:100%;height:auto;margin-bottom:1rem;border:1px solid var(--line);box-shadow:0 4px 18px rgba(0,0,0,.18)}
 
-/* Cards */
+/* Cards and chips */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1.25rem}
-.card{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-3px);border-color:var(--accent2)}
-.card .img{aspect-ratio:16/10;border:0;border-bottom:1px solid var(--line)}
-.card .in{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem}
 .meta{color:var(--muted);font-size:.85rem}
-.tags{display:flex;gap:.4rem;flex-wrap:wrap}
-.tags span,.chips span{border:1px solid var(--line);padding:.05rem .55rem;font-size:.82rem;background:var(--bg)}
 
 /* Project tiles: picture only, name appears on hover */
 .tile{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--line);background:var(--surface);text-decoration:none}
@@ -108,14 +97,36 @@ img.fill,.img img{width:100%;height:100%;object-fit:cover;display:block}
 .pd h3{font-size:1.4rem;margin:2rem 0 .4rem}
 .pd-hero{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:1px solid var(--line)}
 .pd .img.pd-hero{padding:1rem}
+.pd-photo{width:100%;display:block;border:1px solid var(--line);margin-top:.75rem}
+.pd-embed{position:relative;aspect-ratio:16/9;border:1px solid var(--line);background:#000}
+.pd-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:1rem}
 .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border:1px solid var(--line)}
 .gallery video{width:100%;min-width:0;aspect-ratio:4/3;object-fit:contain;display:block;border:1px solid var(--line);background:#000}
-.pd-video{width:100%;display:block;border:1px solid var(--line);background:#000}
-.pd-embed{position:relative;aspect-ratio:16/9;border:1px solid var(--line);background:#000}
-.pd-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:1rem;margin-top:.75rem}
-.codewin{border:1px solid var(--line);background:#14202c;color:#d7e3ef;min-width:0}
+
+/* Spreadsheets */
+.sheets{display:grid;gap:1rem;margin-top:.75rem}
+.sheetwin{border:1px solid var(--line);background:var(--surface);min-width:0}
+.sheetbar{display:flex;align-items:center;gap:.6rem;padding:.5rem .8rem;border-bottom:1px solid var(--line);background:var(--bg);font:500 .85rem var(--body)}
+.sheetbar a{font:700 .8rem var(--head);text-decoration:none;border:1px solid var(--line);padding:.15rem .6rem;color:var(--ink)}
+.sheetbar a:hover{border-color:var(--accent2)}
+.sheetbar select{font:inherit;padding:.1rem .3rem;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.sheetview{max-height:22rem;overflow:auto}
+.sheetview table{border-collapse:collapse;font-size:.85rem;min-width:100%}
+.sheetview td{border:1px solid var(--line);padding:.25rem .6rem;white-space:nowrap}
+.sheetview tr:first-child td{font-weight:700;background:var(--bg);position:sticky;top:0}
+
+/* Downloads */
+.dls{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.75rem}
+.dl{display:inline-flex;align-items:center;gap:.8rem;padding:.8rem 1.1rem;border:2px solid var(--ink);background:var(--surface);color:var(--ink);text-decoration:none}
+.dl b{display:block;font:700 1rem var(--head)}
+.dl small{color:var(--muted)}
+.dl:hover{border-color:var(--accent2)}
+.dlicon{font-size:1.5rem;color:var(--accent2)}
+
+/* Code windows and 3D viewer */
+.codes,.cads{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:1rem;margin-top:.75rem}
+.codewin,.cadwin{border:1px solid var(--line);background:#14202c;color:#d7e3ef;min-width:0}
 .codebar{display:flex;align-items:center;gap:.6rem;padding:.45rem .7rem;background:#1f2f40;border-bottom:1px solid #35485c;font:500 .8rem var(--body)}
 .dots{display:flex;gap:4px}
 .dots i{width:.6rem;height:.6rem;border-radius:50%;background:#ff5f57}
@@ -125,36 +136,23 @@ img.fill,.img img{width:100%;height:100%;object-fit:cover;display:block}
 .cbtn{font:inherit;color:#d7e3ef;background:transparent;border:1px solid #4a6178;padding:.1rem .6rem;cursor:pointer}
 .cbtn:hover{border-color:var(--accent2)}
 .code{margin:0;padding:.9rem 1rem;max-height:24rem;overflow:auto;font:.8rem/1.5 ui-monospace,Menlo,Consolas,monospace;tab-size:4;white-space:pre}
-.cads{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:1rem;margin-top:.75rem}
-.cadwin{border:1px solid var(--line);background:#14202c;color:#d7e3ef;min-width:0}
 .viewport{height:22rem;display:grid;place-items:center;font-size:.85rem;color:#8ea3b8;cursor:grab;background:radial-gradient(circle at 50% 40%,#2b3f55,#14202c)}
 .viewport:active{cursor:grabbing}
 .viewport canvas{display:block;width:100%!important;height:100%!important}
 .chint{padding:.35rem .7rem;font-size:.75rem;color:#8ea3b8;border-top:1px solid #35485c}
+
+/* Skills */
 .skillcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:1.25rem;align-items:start}
 .scard{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent2);padding:1.3rem 1.3rem 1.5rem}
 .shead{display:flex;justify-content:space-between;align-items:center}
 .sicon{width:2.4rem;height:2.4rem;display:grid;place-items:center;border:2px solid var(--ink);font-size:1.2rem;color:var(--accent2)}
 .snum{font:800 .85rem var(--head);letter-spacing:.1em;color:var(--muted)}
 .scard h3{font-size:1.7rem;margin:.9rem 0 .2rem}
-.stag{margin:0 0 .5rem;color:var(--muted);font-size:.95rem}
 .sgroup{margin-top:1.1rem}
 .sgroup h4{margin:0 0 .5rem;font:700 .75rem var(--head);text-transform:uppercase;letter-spacing:.09em;color:var(--accent)}
 .skchips{display:flex;gap:.4rem;flex-wrap:wrap}
 .skchips span{border:1px solid var(--line);background:var(--bg);padding:.18rem .65rem;font-size:.9rem;transition:border-color .15s,transform .15s}
 .skchips span:hover{border-color:var(--accent2);transform:translateY(-1px)}
-.pd-photo{width:100%;display:block;border:1px solid var(--line);margin-top:.75rem}
-.sheets{display:grid;gap:1rem;margin-top:.75rem}
-.sheetwin{border:1px solid var(--line);background:var(--surface);min-width:0}
-.sheetbar{display:flex;align-items:center;gap:.6rem;padding:.5rem .8rem;border-bottom:1px solid var(--line);background:var(--bg);font:500 .85rem var(--body)}
-.sheetbar .cname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sheetbar a{font:700 .8rem var(--head);text-decoration:none;border:1px solid var(--line);padding:.15rem .6rem;color:var(--ink)}
-.sheetbar a:hover{border-color:var(--accent2)}
-.sheetbar select{font:inherit;padding:.1rem .3rem;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
-.sheetview{max-height:22rem;overflow:auto}
-.sheetview table{border-collapse:collapse;font-size:.85rem;min-width:100%}
-.sheetview td{border:1px solid var(--line);padding:.25rem .6rem;white-space:nowrap}
-.sheetview tr:first-child td{font-weight:700;background:var(--bg);position:sticky;top:0}
 
 /* Experience */
 .job{display:grid;grid-template-columns:11rem 1fr;gap:1.5rem;padding:1.5rem 0;border-top:1px solid var(--line)}
@@ -162,14 +160,6 @@ img.fill,.img img{width:100%;height:100%;object-fit:cover;display:block}
 .job ul{margin:.6rem 0 0;padding-left:1.1rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.5rem}
 .two h3{margin-bottom:.75rem}
-
-/* Skills */
-.skill{background:var(--surface);border:1px solid var(--line);padding:1.1rem 1.2rem}
-.skill h3{margin-bottom:.75rem}
-.row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.35rem 0;border-top:1px dashed var(--line);font-size:.95rem}
-.meter{display:flex;gap:3px;flex-shrink:0}
-.meter i{width:1.1rem;height:.5rem;background:var(--line);opacity:.45}
-.meter i.on{background:var(--accent2);opacity:1}
 
 /* Contact */
 .contact{display:grid;grid-template-columns:1fr 1.2fr;gap:2.5rem;align-items:start}
@@ -209,7 +199,7 @@ footer{max-width:68rem;margin:0 auto;padding:1.25rem;border-top:1px solid var(--
   <!-- HOME -->
   <section id="home">
     <div class="banner">
-   <img class="banner-img" src="photos/banner.jpeg" alt="">
+      <img class="banner-img" src="photos/banner.jpeg" alt="">
       <div class="banner-text">
         <h1>Neev Kanwar</h1>
         <p>I am a mechanical engineering student at Boston University with a strong interest in aerospace engineering, advanced manufacturing, and innovative design. I am passionate about applying engineering principles to solve real-world problems and am eager to develop my technical skills through hands-on projects, manufacturing experience, and internship and co-op opportunities.</p>
@@ -277,7 +267,7 @@ footer{max-width:68rem;margin:0 auto;padding:1.25rem;border-top:1px solid var(--
   </section>
 
   <!-- SKILLS -->
-    <section id="skills" hidden>
+  <section id="skills" hidden>
     <h2>Skills</h2>
     <p class="lede">Skills I've gained in various areas of mechanical engineering and design. I have used these skills in both academic and professional settings.</p>
 
@@ -319,8 +309,6 @@ footer{max-width:68rem;margin:0 auto;padding:1.25rem;border-top:1px solid var(--
       </article>
 
     </div>
-
-  
   </section>
 
   <!-- CONTACT -->
@@ -347,6 +335,7 @@ footer{max-width:68rem;margin:0 auto;padding:1.25rem;border-top:1px solid var(--
 </main>
 
 <footer><span>Neev Kanwar &copy; 2026</span><span>www.linkedin.com/in/neev-kanwar</span></footer>
+
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
@@ -359,127 +348,165 @@ footer{max-width:68rem;margin:0 auto;padding:1.25rem;border-top:1px solid var(--
   var tabs=["home","projects","project","experience","resume","skills","contact"];
 
   // PROJECTS: each one gets a tile on the Projects tab AND its own page inside this site.
-  // id = short name used in the address (no spaces). Put pictures in an "images" folder.
-  // Leave img:"" to show a gray placeholder. Add as many sections and gallery photos as you like.
+  // id = short name used in the address (no spaces).
+  // Optional lists per project: videos, gallery, sheets, code, cad, downloads.
   var PROJECTS=[
     {
+      id:"five", title:"Motor Speed Control Project", img:"photos/MainImage.png",
+      year:"2026", role:"Technician, CAD Design, Assembly, Code", tools:"Solidworks, Arduino",
+      summary:"For Electromechanical Design. Designed a car using a Solidworks Simulation for parameters that could carry a foot-long metal bar a variable distance without it tipping.",
+      sections:[
+        ["Overview","This project involved designing a car that could carry a foot-long metal bar a variable distance without tipping over."],
+        ["Approach","The design process included using Solidworks Simulation to analyze the parameters and ensure stability during movement. We created a simple assembly and a wheeled assembly, both of which were tested for performance. With the simple assembly, we derived the tipping acceleration, in an ideal setting, which we found to be 32in/s^2. We then created a wheeled assembly, where we created a velocity profile(shown below) that we used to guide our real car. With this data, we made the real car. We used 5in wheels, corresponding with the highest velocity/acceleration in our group."],
+        ["Results","Because our real car was not ideal, we had to decrease the acceleration. I wrote arduino code to create the velocity profile for our car. The distance could be changed in the code as well, and the velocity profile would adjust accordingly. We also were able to change the acceleration variably, so we could test the true capabilities of our car. We found that 28in/s^2 was able to reliably carry the bar, but to be safe, we used 22in/s^2. The car ending up working well."],
+        ["Chart One: Tipping Accleration, Derived by finding when Reaction Force = 0.", "photos/TippingAcel.png"],
+        ["Chart Two: Acceleration. When F=0, A=32.", "photos/Acceleration2.png"],
+        ["Chart Three: Velocity Profile for Wheeled Assembly.", "photos/VelocityProfile.png"],
+        ["Chart Four: Reaction Force for Wheeled Assembly(Doesn't Cross 0)", "photos/WheeledTip2.png"]
+        
+      ],
+      videos:["videos/Assem1Wheeled.mp4","videos/SimpleAssemblyCarBar.mp4","videos/CompVid.mp4"],
+      gallery:["photos/Carbar.png"],
+      sheets:[
+        {name:"Vertical Reaction Force for Simple Assembly", file:"data/FrontReactionForce.csv"},
+        {name:"Linear Acceleration", file:"data/Linear Acceleration1.csv"},
+        {name:"Linear Velocity", file:"data/LinearVelocity1Wheel.csv"},
+        {name:"Reaction Force for Wheeled Assembly", file:"data/WheeledChart.csv"}
+      ],
+      code:[
+        {name:"Movement Code", file:"code/ActualMovementCode.ino"}
+      ],
+      downloads:[
+        {name:"Simple Assembly File", file:"downloads/SimpleAssemblyCarBar.zip"},
+        {name:"Wheeled Assembly File", file:"downloads/Assem1Wheeled.zip"}
+      ]
+    },
+    {
       id:"four", title:"Four Bar Linkage", img:"photos/4bar.png",
-      year:"2026", role:"In Class Assignment", team:"Solo or team size", tools:"Solidworks, Solidworks Motion",
+      year:"2026", role:"In Class Assignment", tools:"Solidworks, Solidworks Motion",
       summary:"Four Bar Linkage Assignment for Electromechanical Design.",
-      sections:[["Determine:","a) The maximum value of the motor torque"],
-                ["", "113Nmm"],
-                ["", "b) The angle of the crank for which the motor torque is maximum in each cycle"],
-                ["", "Theta is at 0 each time the motor torque is at maximum."],
-                ["", "c) The maximum vertical force exerted on Bearing and NewBearing"],
-                ["", "100N."],
-                ["", "d) The minimum motor power required to have to move the Crank at a constant angular speed of 600 rpm."],
-                ["", "P = Tw. .113 x (600 x 2pi/60) = 7.1 Watts"],
-                ["", "e) Explain the meaning of the negative motor torque values and how they are related to the motion of the mechanism links."],
-                ["", "The torque required by the mechanism acts opposite to the defined positive direction of motor rotation. Maybe the gravity is moving with the motor instead of against it. "],
-                ["X Velocity of Extension Midpoint Plot:", "photos/XPlot.png"],
-                ["Y Velocity of Extension Midpoint Plot:", "photos/Yplot.png"],
-                ["Motor Torque Plot:", "photos/TorquePlot.png"]
-    ],
-    sheets:[
-          {name:"VelocityX", file:"data/VelocityX.xlsx"},
-          {name:"VelocityY", file:"data/VelocityY.xlsx"},
-          {name:"Motor Torque", file:"data/Torque.xlsx"}
-],
+      sections:[
+        ["Determine:","a) The maximum value of the motor torque"],
+        ["","113Nmm"],
+        ["","b) The angle of the crank for which the motor torque is maximum in each cycle"],
+        ["","Theta is at 0 each time the motor torque is at maximum."],
+        ["","c) The maximum vertical force exerted on Bearing and NewBearing"],
+        ["","100N."],
+        ["","d) The minimum motor power required to have to move the Crank at a constant angular speed of 600 rpm."],
+        ["","P = Tw. .113 x (600 x 2pi/60) = 7.1 Watts"],
+        ["","e) Explain the meaning of the negative motor torque values and how they are related to the motion of the mechanism links."],
+        ["","The torque required by the mechanism acts opposite to the defined positive direction of motor rotation. Maybe the gravity is moving with the motor instead of against it."],
+        ["X Velocity of Extension Midpoint Plot:","photos/XPlot.png"],
+        ["Y Velocity of Extension Midpoint Plot:","photos/yplot.png"],
+        ["Motor Torque Plot:","photos/TorquePlot.png"]
+      ],
+      sheets:[
+        {name:"VelocityX", file:"data/VelocityX.xlsx"},
+        {name:"VelocityY", file:"data/VelocityY.xlsx"},
+        {name:"Motor Torque", file:"data/Torque.xlsx"}
+      ],
       gallery:[]
     },
     {
       id:"three", title:"New England Machine Tools Internship", img:"photos/NEMT.jpg",
-      year:"2026: June-August", role:"Mechanical Engineering Intern", team:"Solo or team size", tools:"Precision CNC Grinding, Autodesk Inventor, Manufacturing, Assembly, Aerospace Components",
+      year:"2026: June-August", role:"Mechanical Engineering Intern", tools:"Precision CNC Grinding, Autodesk Inventor, Manufacturing, Assembly, Aerospace Components",
       summary:"Worked as a mechanical engineering intern at New England Machine Tools, where I gained hands-on experience in precision CNC grinding, manufacturing, and assembly of aerospace components. I also utilized Autodesk Inventor for CAD design and analysis.",
-      sections:[["Overview","I worked closely with the engineering team to understand the manufacturing processes and contribute to ongoing projects. My responsibilities included assisting in the setup and operation of CNC grinding machines, performing quality inspections, and collaborating on design improvements."],
-                ["Approach","I applied my knowledge of mechanical engineering principles to support the team in optimizing manufacturing processes. I also learned to use Autodesk Inventor for creating and modifying CAD models, which helped in visualizing and improving component designs."],
-                ["Results","During my internship, I successfully contributed to several projects, gaining valuable experience in precision machining and assembly. I developed a deeper understanding of the aerospace manufacturing industry and enhanced my technical skills. I was tasked with creating a CAD assembly of a complete CNC grinder, which could be modified for specific parts, in Autodesk Inventor, as NEMT was swtiching from Solidworks to Inventor. After creating the assembly, I helped manufacture the parts and assemble the grinder, which was a great learning experience. I also learned how to use the CNC grinder to grind aerospace components, which was a valuable skill. I also helped with integrating a FANUC robotic system to automatically load parts."],
-                ["Reflection","This internship provided me with practical experience that complemented my academic studies. It reinforced my interest in pursuing a career in mechanical engineering, particularly in the aerospace sector."]],
-      gallery:["photos/interns.png", "photos/NEMT1.jpeg", "photos/NEMT2.jpg", "photos/NEMT3.jpg"]
+      sections:[
+        ["Overview","I worked closely with the engineering team to understand the manufacturing processes and contribute to ongoing projects. My responsibilities included assisting in the setup and operation of CNC grinding machines, performing quality inspections, and collaborating on design improvements."],
+        ["Approach","I applied my knowledge of mechanical engineering principles to support the team in optimizing manufacturing processes. I also learned to use Autodesk Inventor for creating and modifying CAD models, which helped in visualizing and improving component designs."],
+        ["Results","During my internship, I successfully contributed to several projects, gaining valuable experience in precision machining and assembly. I developed a deeper understanding of the aerospace manufacturing industry and enhanced my technical skills. I was tasked with creating a CAD assembly of a complete CNC grinder, which could be modified for specific parts, in Autodesk Inventor, as NEMT was switching from Solidworks to Inventor. After creating the assembly, I helped manufacture the parts and assemble the grinder, which was a great learning experience. I also learned how to use the CNC grinder to grind aerospace components, which was a valuable skill. I also helped with integrating a FANUC robotic system to automatically load parts."],
+        ["Reflection","This internship provided me with practical experience that complemented my academic studies. It reinforced my interest in pursuing a career in mechanical engineering, particularly in the aerospace sector."]
+      ],
+      gallery:["photos/interns.png","photos/NEMT1.jpeg","photos/NEMT2.jpg","photos/NEMT3.jpg"]
     },
     {
       id:"two", title:"2.5 DOF Project: XYZ Marks the Spot", img:"photos/DOF2.jpeg",
-      year:"2026", role:"Technician, CAD Design, Assembly, Troubleshooting", team:"Solo or team size", tools:"Solidworks, Python, Arduino, Stepper Motors, Electromagnet",
+      year:"2026", role:"Technician, CAD Design, Assembly, Troubleshooting", tools:"Solidworks, Python, Arduino, Stepper Motors, Electromagnet",
       summary:"For Electromechanical Design. A device with three degrees of freedom, that operates as a game in which the player must pick up magnetic objects.",
-      sections:[["Overview","This project involved designing a device that would allow a player to pick up magnetic objects using a device with three degrees of freedom. The device was designed to move in the x, y, and z directions, allowing the player to pick up objects from different locations. We themed the project as a pirate treasure hunt, designing components like a treasure chest and pirate ship, as well as a game board that resembled waves, to make the game more engaging."],
-                ["Approach","We designed the device using Solidworks, and then assembled it using stepper motors and an electromagnet. The z axis was designed as a rack and pinion, which would lower the electromagnet a controlled amount. We designed all the parts to work with the given rails and motors, and used belts to move our sliders along their axes.We used Python and Arduino to control the movement of the device. I was in charge of coding the device, as well as designing some parts in Solidworks. The code works by running a Python Code which reads player inputs. This code gives its inputs to the Arduino code, which translates the players inputs into movement of the device. An electromagnet was used to pick up and drop objects. A single button pressed lowers the z axis and turns the electromagnet on, and another button turns the electromagnet off to release objects."],
-                ["Results","The device was able to successfully pick up magnetic objects from different locations. The player was able to control the movement of the device using a keyboard, allowing for precise control of the x, y, and z movements."]],
-      video: "videos/DOFVid.mp4",
-      gallery:["photos/DOF1.jpeg", "photos/Slider.png", "photos/Zaxis.png"],
+      sections:[
+        ["Overview","This project involved designing a device that would allow a player to pick up magnetic objects using a device with three degrees of freedom. The device was designed to move in the x, y, and z directions, allowing the player to pick up objects from different locations. We themed the project as a pirate treasure hunt, designing components like a treasure chest and pirate ship, as well as a game board that resembled waves, to make the game more engaging."],
+        ["Approach","We designed the device using Solidworks, and then assembled it using stepper motors and an electromagnet. The z axis was designed as a rack and pinion, which would lower the electromagnet a controlled amount. We designed all the parts to work with the given rails and motors, and used belts to move our sliders along their axes. We used Python and Arduino to control the movement of the device. I was in charge of coding the device, as well as designing some parts in Solidworks. The code works by running a Python Code which reads player inputs. This code gives its inputs to the Arduino code, which translates the players inputs into movement of the device. An electromagnet was used to pick up and drop objects. A single button pressed lowers the z axis and turns the electromagnet on, and another button turns the electromagnet off to release objects."],
+        ["Results","The device was able to successfully pick up magnetic objects from different locations. The player was able to control the movement of the device using a keyboard, allowing for precise control of the x, y, and z movements."]
+      ],
+      videos:["videos/DOFVid.mp4"],
+      gallery:["photos/DOF1.jpeg","photos/Slider.png","photos/Zaxis.png"],
       code:[
         {name:"ArduinoSegment.ino", file:"code/ArduinoSegmentwithOneKeyForMagnet.ino"},
         {name:"PythonSegment.py", file:"code/FINALPythonSegment.py"}
       ],
-      cad: [
+      cad:[
         {name:"Treasure Chest", file:"cad/ScaleTreasure.stl"}
-        
       ]
     },
     {
       id:"one", title:"Slider Exercise", img:"photos/Sharky.jpeg",
-      year:"2026", role:"Assembly & Design",  tools:"Lead screw, Plotter code",
+      year:"2026", role:"Assembly & Design", tools:"Lead screw, Plotter code",
       summary:"For Electromechanical Design. Designed and assembled a slider mechanism to test lead screw functionality, used plotter code for motion.",
       sections:[
         ["Overview","This project involved designing a slider that would take the rotational motion of the lead screw and translate it into linear motion. We also used a plotter code that allowed us to control the speed and direction of the slider."],
         ["Approach","We designed a slider that attached to the lead screw. This slider was designed to rest against the bottom of the device. This translated all rotational motion to linear motion."],
-        ["Results","We were able to use the plotter code to sucesfully control the slider. We were able to adjust the direction and speed of travel. All rotational motion was converted to linear motion. We also combined our project with another team to make a device with two degrees of freedom, an x-axis and a y-axis."],
+        ["Results","We were able to use the plotter code to successfully control the slider. We were able to adjust the direction and speed of travel. All rotational motion was converted to linear motion. We also combined our project with another team to make a device with two degrees of freedom, an x-axis and a y-axis."]
       ],
-      video:"videos/SharkyMove.mp4",
-      gallery:[]   // e.g. ["images/project-one-a.jpg","images/project-one-b.jpg"]
+      videos:["videos/SharkyMove.mp4"],
+      gallery:[]
     }
   ];
+
   var pg=document.getElementById("projectGrid");
   PROJECTS.forEach(function(p){
     var pic=p.img?'<img src="'+p.img+'" alt="">':'<div class="img">[Project image]</div>';
     pg.insertAdjacentHTML("beforeend",
       '<a class="tile" href="#project-'+p.id+'">'+pic+'<span class="tname">'+p.title+'</span></a>');
   });
+
   function initViewer(el,url,color){
-  if(!window.THREE||!THREE.STLLoader||!THREE.OrbitControls){el.textContent="The 3D viewer failed to load.";return;}
-  var w=el.clientWidth||400,h=el.clientHeight||350;
-  var scene=new THREE.Scene();
-  var cam=new THREE.PerspectiveCamera(40,w/h,0.1,10000);
-  var ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  ren.setPixelRatio(window.devicePixelRatio||1);
-  ren.setSize(w,h,false);
-  scene.add(new THREE.HemisphereLight(0xffffff,0x445566,0.9));
-  var d1=new THREE.DirectionalLight(0xffffff,0.8); d1.position.set(1,1,1); scene.add(d1);
-  var d2=new THREE.DirectionalLight(0xffffff,0.4); d2.position.set(-1,-0.5,-1); scene.add(d2);
-  var ctl=new THREE.OrbitControls(cam,ren.domElement);
-  ctl.enableDamping=true; ctl.autoRotate=true; ctl.autoRotateSpeed=1.5;
-  ctl.addEventListener("start",function(){ctl.autoRotate=false;});
-  new THREE.STLLoader().load(url,function(geo){
-    geo.center(); geo.computeBoundingSphere();
-    var r=geo.boundingSphere.radius;
-    var mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:color||0x8fb4d9,metalness:0.25,roughness:0.55}));
-    mesh.rotation.x=-Math.PI/2;   // most CAD programs use Z as up
-    scene.add(mesh);
-    cam.position.set(r*1.8,r*1.2,r*2.4);
-    cam.near=r/100; cam.far=r*100; cam.updateProjectionMatrix();
-    el.textContent=""; el.appendChild(ren.domElement);
-    ctl.update();
-    (function loop(){
-      if(!el.isConnected||!el.contains(ren.domElement)){ren.dispose();return;}
-      requestAnimationFrame(loop);
-      var nw=el.clientWidth,nh=el.clientHeight;
-      if(nw&&(nw!==w||nh!==h)){w=nw;h=nh;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
-      ctl.update(); ren.render(scene,cam);
-    })();
-  },undefined,function(){el.textContent="Could not load "+url+". Run the page with Live Server.";});
-}
-function initSheet(i,url){
-  var view=document.getElementById("sheet-"+i), sel=document.getElementById("sel-"+i);
-  if(!window.XLSX){view.textContent="The spreadsheet viewer failed to load.";return;}
-  fetch(url).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(buf){
-    var wb=XLSX.read(buf,{type:"array"});
-    function draw(n){view.innerHTML=XLSX.utils.sheet_to_html(wb.Sheets[n],{header:"",footer:""});}
-    if(wb.SheetNames.length>1){
-      sel.innerHTML='<select>'+wb.SheetNames.map(function(n){return '<option>'+n+'</option>';}).join('')+'</select>';
-      sel.firstChild.onchange=function(){draw(this.value);};
-    }
-    draw(wb.SheetNames[0]);
-  }).catch(function(){view.textContent="Could not load "+url+". Check the file name, or run the page with Live Server.";});
-}
+    if(!window.THREE||!THREE.STLLoader||!THREE.OrbitControls){el.textContent="The 3D viewer failed to load.";return;}
+    var w=el.clientWidth||400,h=el.clientHeight||350;
+    var scene=new THREE.Scene();
+    var cam=new THREE.PerspectiveCamera(40,w/h,0.1,10000);
+    var ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+    ren.setPixelRatio(window.devicePixelRatio||1);
+    ren.setSize(w,h,false);
+    scene.add(new THREE.HemisphereLight(0xffffff,0x445566,0.9));
+    var d1=new THREE.DirectionalLight(0xffffff,0.8); d1.position.set(1,1,1); scene.add(d1);
+    var d2=new THREE.DirectionalLight(0xffffff,0.4); d2.position.set(-1,-0.5,-1); scene.add(d2);
+    var ctl=new THREE.OrbitControls(cam,ren.domElement);
+    ctl.enableDamping=true; ctl.autoRotate=true; ctl.autoRotateSpeed=1.5;
+    ctl.addEventListener("start",function(){ctl.autoRotate=false;});
+    new THREE.STLLoader().load(url,function(geo){
+      geo.center(); geo.computeBoundingSphere();
+      var r=geo.boundingSphere.radius;
+      var mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:color||0x8fb4d9,metalness:0.25,roughness:0.55}));
+      mesh.rotation.x=-Math.PI/2;   // most CAD programs use Z as up
+      scene.add(mesh);
+      cam.position.set(r*1.8,r*1.2,r*2.4);
+      cam.near=r/100; cam.far=r*100; cam.updateProjectionMatrix();
+      el.textContent=""; el.appendChild(ren.domElement);
+      ctl.update();
+      (function loop(){
+        if(!el.isConnected||!el.contains(ren.domElement)){ren.dispose();return;}
+        requestAnimationFrame(loop);
+        var nw=el.clientWidth,nh=el.clientHeight;
+        if(nw&&(nw!==w||nh!==h)){w=nw;h=nh;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+        ctl.update(); ren.render(scene,cam);
+      })();
+    },undefined,function(){el.textContent="Could not load "+url+". Check the file name and folder.";});
+  }
+
+  function initSheet(i,url){
+    var view=document.getElementById("sheet-"+i), sel=document.getElementById("sel-"+i);
+    if(!window.XLSX){view.textContent="The spreadsheet viewer failed to load.";return;}
+    fetch(url).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(buf){
+      var wb=XLSX.read(buf,{type:"array"});
+      function draw(n){view.innerHTML=XLSX.utils.sheet_to_html(wb.Sheets[n],{header:"",footer:""});}
+      if(wb.SheetNames.length>1){
+        sel.innerHTML='<select>'+wb.SheetNames.map(function(n){return '<option>'+n+'</option>';}).join('')+'</select>';
+        sel.firstChild.onchange=function(){draw(this.value);};
+      }
+      draw(wb.SheetNames[0]);
+    }).catch(function(){view.textContent="Could not load "+url+". Check the file name and folder.";});
+  }
+
   function renderProject(id){
     var box=document.getElementById("projectDetail");
     var p=PROJECTS.filter(function(x){return x.id===id;})[0];
@@ -488,46 +515,63 @@ function initSheet(i,url){
     var html='<a class="back" href="#projects">&larr; All projects</a><h2>'+p.title+'</h2><p class="lede">'+p.summary+'</p>'+
       '<div class="facts"><div><small>Year</small>'+p.year+'</div><div><small>Role</small>'+p.role+'</div>'+
       '<div><small>Tools</small>'+p.tools+'</div></div>'+hero;
+
+    // Text sections (a section whose text is an image file shows the picture)
     p.sections.forEach(function(x){
-  var isImg=/\.(jpe?g|png|gif|webp)$/i.test(x[1]);
-  html+=(x[0]?'<h3>'+x[0]+'</h3>':'')+(isImg?'<img class="pd-photo" src="'+x[1]+'" alt="'+x[0]+'">':'<p>'+x[1]+'</p>');
-});
+      var isImg=/\.(jpe?g|png|gif|webp)$/i.test(x[1]);
+      html+=(x[0]?'<h3>'+x[0]+'</h3>':'')+(isImg?'<img class="pd-photo" src="'+x[1]+'" alt="'+x[0]+'">':'<p>'+x[1]+'</p>');
+    });
+
     if(p.youtube)html+='<h3>Video</h3><div class="pd-embed"><iframe src="https://www.youtube.com/embed/'+p.youtube+'" title="'+p.title+' video" allowfullscreen loading="lazy"></iframe></div>';
-    if(p.video||(p.gallery&&p.gallery.length)){
-  html+='<h3>Gallery</h3><div class="gallery">';
-  if(p.video)html+='<video src="'+p.video+'" controls preload="metadata"></video>';
-  (p.gallery||[]).forEach(function(g){html+='<img src="'+g+'" alt="">';});
-  html+='</div>';
-}
-if(p.cad&&p.cad.length){
-  html+='<h3>CAD models</h3><div class="cads">'+p.cad.map(function(m,i){
-    return '<div class="cadwin"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span class="cname">'+m.name+'</span></div><div class="viewport" id="cad-'+i+'">Loading model...</div><div class="chint">Drag to rotate. Scroll or pinch to zoom.</div></div>';
-  }).join('')+'</div>';
-}
-if(p.sheets&&p.sheets.length){
-  html+='<h3>Spreadsheets</h3><div class="sheets">'+p.sheets.map(function(s,i){
-    return '<div class="sheetwin"><div class="sheetbar"><span class="cname">'+s.name+'</span><span id="sel-'+i+'"></span><a href="'+s.file+'" download>Download</a></div><div class="sheetview" id="sheet-'+i+'">Loading spreadsheet...</div></div>';
-  }).join('')+'</div>';
-}
+
+    // Gallery: videos first, then pictures
+    var vids=(p.videos||[]).concat(p.video?[p.video]:[]);
+    if(vids.length||(p.gallery&&p.gallery.length)){
+      html+='<h3>Gallery</h3><div class="gallery">';
+      vids.forEach(function(v){html+='<video src="'+v+'" controls preload="metadata"></video>';});
+      (p.gallery||[]).forEach(function(g){html+='<img src="'+g+'" alt="">';});
+      html+='</div>';
+    }
+
+    if(p.cad&&p.cad.length){
+      html+='<h3>CAD models</h3><div class="cads">'+p.cad.map(function(m,i){
+        return '<div class="cadwin"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span class="cname">'+m.name+'</span></div><div class="viewport" id="cad-'+i+'">Loading model...</div><div class="chint">Drag to rotate. Scroll or pinch to zoom.</div></div>';
+      }).join('')+'</div>';
+    }
+
+    if(p.sheets&&p.sheets.length){
+      html+='<h3>Spreadsheets</h3><div class="sheets">'+p.sheets.map(function(s,i){
+        return '<div class="sheetwin"><div class="sheetbar"><span class="cname">'+s.name+'</span><span id="sel-'+i+'"></span><a href="'+s.file+'" download>Download</a></div><div class="sheetview" id="sheet-'+i+'">Loading spreadsheet...</div></div>';
+      }).join('')+'</div>';
+    }
+
+    if(p.downloads&&p.downloads.length){
+      html+='<h3>Downloads</h3><div class="dls">'+p.downloads.map(function(d){
+        return '<a class="dl" href="'+d.file+'" download><span class="dlicon" aria-hidden="true">&#8681;</span><span><b>'+d.name+'</b><small>'+(d.note||'')+'</small></span></a>';
+      }).join('')+'</div>';
+    }
+
     if(p.code&&p.code.length){
-  html+='<h3>Code</h3><div class="codes">'+p.code.map(function(c,i){
-    return '<div class="codewin"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span class="cname">'+c.name+'</span><button class="cbtn" data-i="'+i+'" type="button">Copy</button></div><pre class="code" id="code-'+i+'"></pre></div>';
-  }).join('')+'</div>';
-}
-box.innerHTML=html;
-if(p.sheets)p.sheets.forEach(function(s,i){initSheet(i,s.file);});
-if(p.cad)p.cad.forEach(function(m,i){initViewer(document.getElementById("cad-"+i),m.file,m.color);});
-if(p.code)p.code.forEach(function(c,i){
-  var el=document.getElementById("code-"+i);
-  if(c.text!==undefined)el.textContent=c.text;
-  else if(c.file)fetch(c.file).then(function(r){return r.text();}).then(function(t){el.textContent=t;}).catch(function(){el.textContent="Could not load "+c.file+". Run the page with Live Server.";});
-});
-box.onclick=function(e){
-  var b=e.target.closest(".cbtn"); if(!b)return;
-  navigator.clipboard.writeText(document.getElementById("code-"+b.dataset.i).textContent).then(function(){
-    b.textContent="Copied"; setTimeout(function(){b.textContent="Copy";},1500);
-  });
-};
+      html+='<h3>Code</h3><div class="codes">'+p.code.map(function(c,i){
+        return '<div class="codewin"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span class="cname">'+c.name+'</span><button class="cbtn" data-i="'+i+'" type="button">Copy</button></div><pre class="code" id="code-'+i+'"></pre></div>';
+      }).join('')+'</div>';
+    }
+
+    box.innerHTML=html;
+
+    if(p.sheets)p.sheets.forEach(function(s,i){initSheet(i,s.file);});
+    if(p.cad)p.cad.forEach(function(m,i){initViewer(document.getElementById("cad-"+i),m.file,m.color);});
+    if(p.code)p.code.forEach(function(c,i){
+      var el=document.getElementById("code-"+i);
+      if(c.text!==undefined)el.textContent=c.text;
+      else if(c.file)fetch(c.file).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){el.textContent=t;}).catch(function(){el.textContent="Could not load "+c.file+". Check the file name and folder.";});
+    });
+    box.onclick=function(e){
+      var b=e.target.closest(".cbtn"); if(!b)return;
+      navigator.clipboard.writeText(document.getElementById("code-"+b.dataset.i).textContent).then(function(){
+        b.textContent="Copied"; setTimeout(function(){b.textContent="Copy";},1500);
+      });
+    };
   }
 
   var JOBS=[
@@ -547,7 +591,7 @@ box.onclick=function(e){
       title:"Mechanical Engineering Intern",
       org:"PLMedical",
       bullets:[
-        "Performed checks on radiation monitoring equipment and maintained ISO 17025 quality management systems to ensure compliance with international standards. I also consolidated data from dosimetry audits. Integrated robotic loading. ",
+        "Performed checks on radiation monitoring equipment and maintained ISO 17025 quality management systems to ensure compliance with international standards. I also consolidated data from dosimetry audits. Integrated robotic loading.",
         "Gained proficiency in Excel, as well as working in a manufacturing environment where I became familiar with various industrial machines and automated loading systems."
       ]
     }
@@ -587,9 +631,10 @@ box.onclick=function(e){
       }
       return chain;
     }).catch(function(){
-      box.innerHTML='<p class="meta">Could not load resume.pdf. Make sure it is in the same folder as this file and the page is running through Live Server.</p>';
+      box.innerHTML='<p class="meta">Could not load resume.pdf. Make sure it is in the same folder as index.html (same capitals).</p>';
     });
   }
+
   function show(){
     var t=(location.hash||"").slice(1), pid="";
     if(t.indexOf("project-")===0){pid=t.slice(8);t="project";}
